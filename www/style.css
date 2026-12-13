@@ -11,40 +11,16 @@ body {
     font-family: monospace;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+*{
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 ::selection{
     background: bisque;
     color: rgb(58, 18, 18);
 
 }
-.checkbox{
-    appearance: none;
-    -webkit-appearance: none;
-    background: white;
-    width: 1px;
-    height: 1px;
-    border-radius: 50%;
-    position: absolute;
-    top: 10px;
-    left: 10px;
-}
 
-img {
-    width: 100px;
-    border: 1px solid #22D3EE;
-    margin: 20px;
-    user-select: none;
-    border-radius: 50%;
-}
-
-.img-row {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    align-items: center;
-    user-select: none;
-}
 
 .container {
     background: transparent;
@@ -134,7 +110,7 @@ h1 {
 
 .task {
     background: rgb(4, 4, 78);
-    border: 1px solid #22D3EE;
+    border: 1px solid bisque;
     padding: 8px;
     cursor: pointer;
     color: white;
@@ -197,6 +173,14 @@ h1 {
     color: white;
         border-radius: 5rem;
 }
+.tag-tommorow{
+    color: navajowhite;
+    background: rgb(134, 104, 26);
+}
+.tag-today{
+    background: gray;
+    color: rgb(61, 55, 22);
+}
 
 input {
     background: rgb(58, 18, 18);
@@ -233,26 +217,27 @@ nav {
     backdrop-filter: blur(6px);
     background: rgba(4, 4, 78, 0.85);
     color: rgb(0, 0, 0);
-    border-top: 1px solid white;
+    border: 1px solid bisque;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 10px;
-    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    padding: 10px 10px;
     z-index: 20;
-    color: rgb(168, 155, 138);
+    color: bisque;
     background: rgb(27, 10, 10);
+    border-radius: 10rem;
+    margin-bottom: 5px;
 }
 a {
     text-decoration: none;
-    color: white;
+    color: bisque;
     font-size: 15px;
     user-select: none;
 }
 
 a:active {
-    text-decoration: underline;
+    opacity: .89;
 }
 
 ul {
@@ -288,10 +273,15 @@ button{
     display: flex;
     flex-direction: column;
     justify-content: center;
+    color: bisque;
+    background: rgb(58, 18, 18);
+    border: none;
 }
+
 textarea{
     border-radius: 20px;
     color: bisque;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
 .page:target {
@@ -353,28 +343,46 @@ form{
     }
 
     button{
-        border: 1px solid white;
-        color: white;
-        background: transparent;
+        border: none;
+        color: rgb(58, 18, 18);
+        background: bisque;
         user-select: none;
         margin-top: 10px;
         height: 30px;
     }
 
-    .version{
+    .parent{
         justify-content: center;
         align-items: center;
         display: flex;
         flex-direction: column;
-        text-decoration: underline;
+        text-align: center;
     }
 
     .href{
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 275px;
+        gap: 10px;
         margin-bottom: 10px;
     }
+        .version{
+        width: 50%;
+        height: 50%;
+        font-size: 15px;
+        border: none;
+        color: rgb(58, 18, 18);
+        background-color: bisque;
+        text-align: center;
+        border-radius: 10rem;
+    }
+    nav a{
+        background: bisque;
+        color: rgb(58, 18, 18);
+        border-radius: 10rem;
+        padding: 10px 10px;
+        text-align: center;
+    }
+
 
 @media (min-width: 768px) {
     .cont {
@@ -393,10 +401,14 @@ form{
     }
 
     .version{
-        width: 5%;
-        height: 5%;
+        width: 50%;
+        height: 50%;
         font-size: 15px;
-        border: 1px solid white;
+        border: none;
+        color: rgb(58, 18, 18);
+        background-color: bisque;
+        text-align: center;
+        border-radius: 10rem;
     }
 }
 
