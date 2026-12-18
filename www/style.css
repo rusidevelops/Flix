@@ -13,6 +13,7 @@ body {
     overscroll-behavior-y: none;
     overflow-x: clip;
     max-width: 100%;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
@@ -26,6 +27,7 @@ html, body, #app {
 *{
     font-family: Arial;
     font-weight: bold;
+    padding: 5px 5px;
 }
 img{
     width: 100px;
@@ -92,13 +94,14 @@ h1 {
     flex-direction: column;
     align-items: center;
     border-radius: 20px;
+    padding-bottom: calc(55px + env(safe-area-inset-bottom));
 }
 
 
 .cont h1 {
     text-align: center;
     width: 100%;
-    font-family: cursive;
+    font-family: system-ui;
     -webkit-text-stroke: 2px bisque;
     color: transparent;
 }
@@ -221,6 +224,31 @@ input {
     padding: 0;
     margin-top: 10px;
     border: none;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+}
+
+.input input {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-bottom: 0;
+    margin-top: 0;
+    height: 36px;
+}
+
+.input .task {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin-top: 0;
+    height: 36px;
+    padding: 0 14px;
+    background: bisque;
+    color: rgb(58, 18, 18);
+    border: none;
+    border-radius: 10rem;
 }
 
 nav {
@@ -231,16 +259,15 @@ nav {
     box-sizing: border-box;
     backdrop-filter: blur(3px);
     background: transparent;
-    border: 1px solid bisque;
+    border-top: 1px solid bisque;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 10px 10px;
+    padding: 5px 5px;
     z-index: 20;
     color: bisque;
-    border-radius: 10rem;
-    margin-bottom: 8px;
+    padding-bottom: calc(5px + env(safe-area-inset-bottom));
 }
 a {
     text-decoration: none;
