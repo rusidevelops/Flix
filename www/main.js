@@ -5,6 +5,7 @@ const itemsDIv = document.getElementById("items");
 const input = document.getElementById("itemInput");
 const storageKey = "items";
 
+
 function loadItems() {
     const oldItems = localStorage.getItem(storageKey);
     if (oldItems) items = JSON.parse(oldItems);
@@ -89,14 +90,18 @@ function removeItems(idx) {
 
 
 document.addEventListener("DOMContentLoaded", () => {
+    const applyStatusBar = () => {
+        if (window.Capacitor?.Plugins?.StatusBar) {
+            window.Capacitor.Plugins.StatusBar.setStyle({ style: "DARK" }).catch(() => {});
+        }
+    };
+
+    applyStatusBar();
+    document.addEventListener("deviceready", applyStatusBar, { once: true });
+
     loadItems();
-    setupGuideDownload();
 });
 
 input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") addItem();
 });
-
-input.addEventListener("keydown", (e) => {
-    if (e.key === "Delete") removeItems()
-})

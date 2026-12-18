@@ -18,9 +18,18 @@ html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   display: none; 
 }
+html, body, #app {
+  background-color: rgb(58, 18, 18); 
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
 *{
-    font-family: cursive;
+    font-family: Arial;
     font-weight: bold;
+}
+img{
+    width: 100px;
+    border-radius: 50%;
 }
 ::selection{
     background: bisque;
@@ -389,6 +398,10 @@ form{
 
 
 @media (min-width: 768px) {
+    *{
+        font-family: cursive;
+        font-weight: bold;
+    }
     .cont {
         width: 100%;
     }
