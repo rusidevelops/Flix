@@ -87,65 +87,6 @@ function removeItems(idx) {
     saveItems();
 }
 
-function setupGuideDownload() {
-    const guideLink =
-        document.getElementById("guideDownload") ||
-        document.querySelector("a.PDFinstaller");
-    if (!guideLink) return;
-
-    guideLink.addEventListener("click", async (event) => {
-        const cap = window.Capacitor;
-
-        if (!cap || typeof cap.isNativePlatform !== "function" || !cap.isNativePlatform()) {
-            return;
-        }
-
-        event.preventDefault();
-
-        const pdfPath = guideLink.getAttribute("href") || "guide.pdf";
-        const fileName = guideLink.getAttribute("download") || "TaskFlow-Guide.pdf";
-
-        const Filesystem = cap.Plugins?.Filesystem;
-        const FileOpener = cap.Plugins?.FileOpener;
-
-        if (!Filesystem || !FileOpener) {
-            alert("Missing Capacitor Filesystem or FileOpener plugin. Run `npx cap sync android` and rebuild.");
-            return;
-        }
-
-        try {
-            const response = await fetch(pdfPath);
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status} while loading ${pdfPath}`);
-            }
-
-            const blob = await response.blob();
-            const base64Data = await new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onloadend = () => {
-                    const result = String(reader.result || "");
-                    resolve(result.includes(",") ? result.split(",")[1] : result);
-                };
-                reader.onerror = () => reject(reader.error);
-                reader.readAsDataURL(blob);
-            });
-
-            const savedFile = await Filesystem.writeFile({
-                path: fileName,
-                data: base64Data,
-                directory: "CACHE"
-            });
-
-            await FileOpener.openFile({
-                path: savedFile.uri,
-                mimeType: "application/pdf"
-            });
-        } catch (err) {
-            console.error("Failed to open TaskFlow guide:", err);
-            alert("Could not open the PDF guide on this device.");
-        }
-    });
-}
 
 document.addEventListener("DOMContentLoaded", () => {
     loadItems();
@@ -155,3 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
 input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") addItem();
 });
+
+input.addEventListener("keydown", (e) => {
+    if (e.key === "Delete") removeItems()
+})

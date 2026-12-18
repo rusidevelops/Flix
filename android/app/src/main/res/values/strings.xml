@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">TaskFlow2</string>
-    <string name="title_activity_main">TaskFlow2</string>
-    <string name="package_name">com.rusi.taskflow2</string>
-    <string name="custom_url_scheme">com.rusi.taskflow2</string>
+    <string name="app_name">Flix</string>
+    <string name="title_activity_main">Flix</string>
+    <string name="package_name">com.rusidevelops.flix</string>
+    <string name="custom_url_scheme">com.rusidevelops.flix</string>
 </resources>
