@@ -1,10 +1,19 @@
 let items = [];
 let taskCount = 0;
 
+const TAG_ORDER = ["test", "urgent", "today", "tomorrow", "school", "work", "personal", "task"];
 const itemsDIv = document.getElementById("items");
 const input = document.getElementById("itemInput");
+const tagSelect = document.getElementById("tagSelect");
 const storageKey = "items";
 
+function getTagRank(rawItem) {
+    const text = typeof rawItem === "string" ? rawItem : (rawItem?.text ?? "");
+    const match = text.match(/#(\w+)/);
+    if (!match) return TAG_ORDER.length;
+    const idx = TAG_ORDER.indexOf(match[1].toLowerCase());
+    return idx === -1 ? TAG_ORDER.length : idx;
+}
 
 function loadItems() {
     const oldItems = localStorage.getItem(storageKey);
@@ -17,10 +26,20 @@ function saveItems() {
     localStorage.setItem(storageKey, stringItems);
 }
 
+function done(el) {
+    el.style.textDecoration = el.style.textDecoration === "line-through"
+        ? "none"
+        : "line-through";
+}
+
 function renderItems() {
     itemsDIv.innerHTML = "";
 
-    for (const [idx, item] of Object.entries(items)) {
+    const sorted = items
+        .map((item, idx) => ({ item, idx: Number(idx) }))
+        .sort((a, b) => getTagRank(a.item) - getTagRank(b.item));
+
+    for (const { item, idx } of sorted) {
         const container = document.createElement("div");
         container.className = "container";
         container.style.marginBottom = "20px";
@@ -29,24 +48,23 @@ function renderItems() {
         text.style.display = "inline";
         text.style.marginRight = "10px";
 
-        const tagMatch = item.match(/#\w+/);
+        const tagMatch = String(item).match(/#\w+/);
 
         if (tagMatch) {
             const tag = tagMatch[0];
             const cleanTag = tag.toLowerCase().replace("#", "").trim();
-            const cleanTitle = item.replace(tag, "").trim();
+            const cleanTitle = String(item).replace(tag, "").trim();
 
             const tagSpan = document.createElement("span");
             tagSpan.textContent = tag;
-            tagSpan.className = `task-tag tag-${cleanTag}`;
-            if (!["school", "work", "personal", "urgent", "task", "test", "tommorow", "today"].includes(cleanTag)) {
-                tagSpan.className = "task-tag tag-default";
-            }
+            tagSpan.className = TAG_ORDER.includes(cleanTag)
+                ? `task-tag tag-${cleanTag}`
+                : "task-tag tag-default";
 
             text.appendChild(tagSpan);
 
             const titleSpan = document.createElement("span");
-            titleSpan.textContent = cleanTitle;
+            titleSpan.textContent = ` ${cleanTitle}`;
             text.appendChild(titleSpan);
         } else {
             text.textContent = item;
@@ -71,23 +89,28 @@ function renderItems() {
 }
 
 function addItem() {
-    const value = input.value;
-    if (!value) {
+    const rawValue = input.value.trim();
+    if (!rawValue) {
         alert("You cannot add an empty item");
         return;
     }
-    items.push(value);
-    renderItems();
+
+    const selectedTag = tagSelect ? tagSelect.value.trim() : "";
+    const cleanMsg = rawValue.replace(/^#\w+\s*/, "").trim();
+    const finalText = selectedTag ? `#${selectedTag} ${cleanMsg}` : rawValue;
+
+    items.push(finalText);
     input.value = "";
+    if (tagSelect) tagSelect.value = "";
     saveItems();
+    renderItems();
 }
 
 function removeItems(idx) {
     items.splice(idx, 1);
-    renderItems();
     saveItems();
+    renderItems();
 }
-
 
 document.addEventListener("DOMContentLoaded", () => {
     const applyStatusBar = () => {

@@ -12,26 +12,57 @@ body {
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
     overflow-x: clip;
-    max-width: 100%;
+    max-width: 100%; 
     padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none; 
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  visibility: hidden; 
 }
 html, body, #app {
   background-color: rgb(58, 18, 18); 
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
+  overflow-x: clip;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 *{
-    font-family: Arial;
+    font-family: arial;
     font-weight: bold;
     padding: 5px 5px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 img{
+    border: 3px solid bisque;
     width: 100px;
     border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    transition: all .1s;
+    user-select: none;
+}
+
+select{
+    background: bisque;
+    color: rgb(58, 18, 18);
+    outline: hidden;
+    border: 3px solid bisque;
+    border-radius: 10rem;
+}
+
+option{
+    background: rgb(58, 18, 18);
+    color: bisque;
+}
+
+img:active{
+    border-radius: 0%;
 }
 ::selection{
     background: bisque;
@@ -71,8 +102,8 @@ h1 {
 
 
 .deleteButton {
-    background: rgb(58, 18, 18);
-    border: 1px solid rgb(141, 139, 139);
+    background: transparent;
+    border: 1px solid bisque;
     border-radius: 100%;
     height: 24px;
     width: 24px;
@@ -83,6 +114,13 @@ h1 {
     cursor: pointer;
     flex-shrink: 0;
     user-select: none;
+    transition: all .1s;
+}
+
+.deleteButton:hover{
+    background: red;
+    color: white;
+    border: none;
 }
 
 .cont {
@@ -94,6 +132,7 @@ h1 {
     flex-direction: column;
     align-items: center;
     border-radius: 20px;
+    box-sizing: border-box;
     padding-bottom: calc(55px + env(safe-area-inset-bottom));
 }
 
@@ -101,14 +140,12 @@ h1 {
 .cont h1 {
     text-align: center;
     width: 100%;
-    font-family: system-ui;
-    -webkit-text-stroke: 2px bisque;
-    color: transparent;
 }
 
 #items {
     width: 100%;
 }
+
 
 .cont button:not(.deleteButton) {
     background: bisque;
@@ -170,7 +207,7 @@ h1 {
 }
 
 .tag-default {
-    background-color: #636974;
+    background-color: gray;
     color: white;
         border-radius: 5rem;
 }
@@ -318,6 +355,7 @@ button{
     border: none;
 }
 
+
 textarea{
     border-radius: 20px;
     color: bisque;
@@ -424,6 +462,7 @@ form{
     }
 
 
+
 @media (min-width: 768px) {
     *{
         font-family: cursive;
@@ -441,6 +480,13 @@ form{
     input, .task {
         font-size: 15px;
         height: 40px;
+    }
+    img{
+        border-radius: 50%;
+        transition: all .1s;
+    }
+    img:hover{
+        border-radius: 0%;
     }
 
     .version{
