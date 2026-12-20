@@ -1,5 +1,4 @@
 let items = [];
-let taskCount = 0;
 
 const TAG_ORDER = ["test", "urgent", "today", "tomorrow", "school", "work", "personal", "task"];
 const itemsDIv = document.getElementById("items");
@@ -16,20 +15,23 @@ function getTagRank(rawItem) {
 }
 
 function loadItems() {
-    const oldItems = localStorage.getItem(storageKey);
-    if (oldItems) items = JSON.parse(oldItems);
+    try {
+        const oldItems = localStorage.getItem(storageKey);
+        const parsed = oldItems ? JSON.parse(oldItems) : [];
+
+        items = Array.isArray(parsed)
+            ? parsed.filter(item => typeof item === "string")
+            : [];
+    } catch {
+        items = [];
+    }
+
     renderItems();
 }
 
 function saveItems() {
     const stringItems = JSON.stringify(items);
     localStorage.setItem(storageKey, stringItems);
-}
-
-function done(el) {
-    el.style.textDecoration = el.style.textDecoration === "line-through"
-        ? "none"
-        : "line-through";
 }
 
 function renderItems() {
@@ -75,12 +77,6 @@ function renderItems() {
         button.className = "deleteButton";
         button.onclick = () => removeItems(idx);
 
-        container.addEventListener("keydown", (e) => {
-            if (e.key === "Delete" || e.key === "Backspace") {
-                removeItems(idx);
-            }
-        });
-
         container.appendChild(text);
         container.appendChild(button);
 
@@ -92,6 +88,7 @@ function addItem() {
     const rawValue = input.value.trim();
     if (!rawValue) {
         alert("You cannot add an empty item");
+        input.focus();
         return;
     }
 
@@ -104,6 +101,7 @@ function addItem() {
     if (tagSelect) tagSelect.value = "";
     saveItems();
     renderItems();
+    input.focus();
 }
 
 function removeItems(idx) {
@@ -111,6 +109,7 @@ function removeItems(idx) {
     saveItems();
     renderItems();
 }
+
 
 document.addEventListener("DOMContentLoaded", () => {
     const applyStatusBar = () => {
@@ -125,6 +124,10 @@ document.addEventListener("DOMContentLoaded", () => {
     loadItems();
 });
 
-input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") addItem();
+input?.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    if (e.key === "Enter" || e.keyCode === 13) {
+        e.preventDefault();
+        addItem();
+    }
 });
