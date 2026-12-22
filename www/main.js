@@ -124,10 +124,12 @@ document.addEventListener("DOMContentLoaded", () => {
     loadItems();
 });
 
-input?.addEventListener("keydown", (e) => {
-    if (e.isComposing) return;
-    if (e.key === "Enter" || e.keyCode === 13) {
-        e.preventDefault();
-        addItem();
+
+
+document.getElementById("itemInput")
+    .addEventListener("keyup", function(event) {
+    event.preventDefault();
+    if (event.keyCode === 13) {
+        document.getElementById("addTask").click();
     }
 });
